@@ -1,5 +1,15 @@
 <!--index.wxml-->
-<scroll-view class="scrollarea" scroll-y type="list">
+
+<!-- index.wxml -->
+<view style="padding: 50rpx; text-align: center;">
+  <button type="primary" bindtap="testCloudRun">测试云托管连接</button>
+  <view style="margin-top: 40rpx; color: #333; word-break: break-all;">
+    <text>{{resultText}}</text>
+  </view>
+</view>
+
+
+<!-- scroll-view class="scrollarea" scroll-y type="list">
   <view class="container">
     <view class="userinfo">
       <block wx:if="{{canIUseNicknameComp && !hasUserInfo}}">
