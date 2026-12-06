@@ -1,6 +1,7 @@
 Page({
   data: {
-    resultText: '准备测试 Raw Binary 上传...'
+    // 初始提示语
+    resultText: 'Please select a PDF file to start. / 请选择一个 PDF 文件开始解析。'
   },
 
   chooseAndUploadPDF() {
@@ -11,42 +12,37 @@ Page({
       success: (res) => {
         const tempFilePath = res.tempFiles[0].path;
         
-        wx.showLoading({ title: '读取文件中...' });
+        wx.showLoading({ title: 'Reading / 读取中', mask: true });
 
-        // 1. 读取文件为 ArrayBuffer
         wx.getFileSystemManager().readFile({
           filePath: tempFilePath,
           success: (fileRes) => {
-            wx.showLoading({ title: '正在上传...' });
+            wx.showLoading({ title: 'Parsing / 解析中', mask: true });
             
-            // 2. 使用 wx.request 直接发送二进制流
             wx.request({
               url: 'https://flask-98oy-360603-9-1551870261.sh.run.tcloudbase.com/api/ocr',
               method: 'POST',
-              data: fileRes.data, // ArrayBuffer 数据
+              data: fileRes.data, 
               header: {
-                'content-type': 'application/octet-stream' // 告诉服务器这是二进制流
+                'content-type': 'application/octet-stream' 
               },
               success: (requestRes) => {
                 wx.hideLoading();
-                console.log('返回结果:', requestRes);
-                
                 if (requestRes.statusCode === 200) {
                   this.setData({ resultText: requestRes.data.data.text });
                 } else {
-                  this.setData({ resultText: '解析失败: ' + JSON.stringify(requestRes.data) });
+                  this.setData({ resultText: 'Error / 解析失败:\n' + JSON.stringify(requestRes.data) });
                 }
               },
               fail: (err) => {
                 wx.hideLoading();
-                console.error('请求失败:', err);
-                this.setData({ resultText: '请求失败，请看控制台' });
+                this.setData({ resultText: 'Network Error / 网络请求失败，请检查控制台' });
               }
             });
           },
           fail: (err) => {
             wx.hideLoading();
-            console.error('读取文件失败:', err);
+            this.setData({ resultText: 'File Read Error / 文件读取失败' });
           }
         });
       }

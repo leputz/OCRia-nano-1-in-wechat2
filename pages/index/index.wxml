@@ -1,37 +1,14 @@
 <!--index.wxml-->
 
-<!-- index.wxml -->
-<view style="padding: 50rpx; text-align: center;">
-  <button type="primary" bindtap="chooseAndUploadPDF">选择 PDF 并上传测试</button>
-  <view style="margin-top: 40rpx; color: #333; text-align: left; white-space: pre-wrap;">
-    <text>{{resultText}}</text>
+<view class="container">
+  <!-- 按钮：先英文后中文 -->
+  <button type="primary" bindtap="chooseAndUploadPDF" class="upload-btn">
+    Choose PDF & Upload / 选择 PDF 并上传
+  </button>
+  
+  <!-- 结果展示区 -->
+  <view class="result-box">
+    <text class="result-text">{{resultText}}</text>
   </view>
 </view>
 
-
-<!-- scroll-view class="scrollarea" scroll-y type="list">
-  <view class="container">
-    <view class="userinfo">
-      <block wx:if="{{canIUseNicknameComp && !hasUserInfo}}">
-        <button class="avatar-wrapper" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
-          <image class="avatar" src="{{userInfo.avatarUrl}}"></image>
-        </button>
-        <view class="nickname-wrapper">
-          <text class="nickname-label">昵称</text>
-          <input type="nickname" class="nickname-input" placeholder="请输入昵称" bind:change="onInputChange" />
-        </view>
-      </block>
-      <block wx:elif="{{!hasUserInfo}}">
-        <button wx:if="{{canIUseGetUserProfile}}" bindtap="getUserProfile"> 获取头像昵称 </button>
-        <view wx:else> 请使用2.10.4及以上版本基础库 </view>
-      </block>
-      <block wx:else>
-        <image bindtap="bindViewTap" class="userinfo-avatar" src="{{userInfo.avatarUrl}}" mode="cover"></image>
-        <text class="userinfo-nickname">{{userInfo.nickName}}</text>
-      </block>
-    </view>
-    <view class="usermotto">
-      <text class="user-motto">{{motto}}</text>
-    </view>
-  </view>
-</scroll-view>
