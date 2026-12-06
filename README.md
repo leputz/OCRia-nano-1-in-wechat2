@@ -4,10 +4,23 @@
 This project is a production-ready, full-stack WeChat Mini Program designed for seamless PDF document parsing. It allows users to effortlessly upload PDF files and instantly extract high-accuracy text. The application is specifically architected to handle both native digital PDFs and complex, image-based scanned PDFs (including tables and multi-column layouts). It features a robust, bilingual (English/Chinese) user interface suitable for a global audience.
 
 ## Visual Showcase
-*(Note for Upwork Portfolio: Insert your 3 screenshots here)*
-*   **Image 1**: The clean, bilingual initial upload interface.
-*   **Image 2**: The original scanned PDF containing complex grammar tables and mixed layouts.
-*   **Image 3**: The successful extraction result displayed in a smooth scrolling container with a one-click copy function.
+**1. Clean and Bilingual User Interface**
+<p align="center">
+  <img src="./images/image1.png" width="300" alt="Initial Upload Interface" />
+</p>
+<p align="center"><i>(The initial state with a fixed top upload button and a bottom copy button.)</i></p>
+
+**2. Complex Scanned PDF Input**
+<p align="center">
+  <img src="./images/image2.png" width="300" alt="Complex Scanned PDF" />
+</p>
+<p align="center"><i>(The original scanned document containing grammar tables and mixed layouts.)</i></p>
+
+**3. Successful Extraction Result**
+<p align="center">
+  <img src="./images/image3.png" width="300" alt="Extraction Result" />
+</p>
+<p align="center"><i>(The smooth scrolling container displaying the extracted text, ready for copying.)</i></p>
 
 ## Key Features
 *   **Bypass Payload Limits**: Utilizes Raw Binary streaming to overcome WeChat's standard 100KB JSON payload limit, enabling large file uploads.
@@ -42,10 +55,22 @@ The application utilizes a decoupled Client-Server architecture to ensure high p
 本项目是一个达到生产级标准的全栈微信小程序，专为实现无缝的 PDF 文档解析而设计。用户只需轻松上传 PDF 文件，即可瞬间提取高精度的文本。该应用在架构上专门针对“原生电子版 PDF”和“复杂的扫描件图片 PDF（包括表格和多栏布局）”进行了双重优化。它配备了健壮的中英双语用户界面，非常适合全球用户使用。
 
 ## 视觉展示
-*（Upwork 作品集提示：在此处插入你的三张截图）*
-*   **图 1**：简洁的中英双语初始上传界面。
-*   **图 2**：包含复杂语法表格和混合排版的原始扫描版 PDF。
-*   **图 3**：在平滑滚动的容器中成功展示的解析结果，并带有一键复制功能。
+<p align="center">
+  <img src="./images/image1.png" width="300" alt="初始上传界面" />
+</p>
+<p align="center"><i>（包含顶部固定上传按钮和底部复制按钮的初始状态。）</i></p>
+
+**2. 复杂的扫描版 PDF 原图**
+<p align="center">
+  <img src="./images/image2.png" width="300" alt="复杂扫描件" />
+</p>
+<p align="center"><i>（包含语法表格和混合排版的原始扫描文档。）</i></p>
+
+**3. 成功的解析结果**
+<p align="center">
+  <img src="./images/image3.png" width="300" alt="解析结果" />
+</p>
+<p align="center"><i>（在平滑滚动的容器中成功展示的提取文本，可一键复制。）</i></p>
 
 ## 主要功能
 *   **突破负载限制**：采用 Raw Binary 二进制流直传，突破微信标准 100KB 的 JSON 负载限制，支持大文件上传。
