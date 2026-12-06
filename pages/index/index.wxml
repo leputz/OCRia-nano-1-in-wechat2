@@ -1,14 +1,18 @@
-<!--index.wxml-->
-
 <view class="container">
-  <!-- 按钮：先英文后中文 -->
+  <!-- 顶部上传按钮 -->
   <button type="primary" bindtap="chooseAndUploadPDF" class="upload-btn">
     Choose PDF & Upload / 选择 PDF 并上传
   </button>
   
-  <!-- 结果展示区 -->
-  <view class="result-box">
-    <text class="result-text">{{resultText}}</text>
-  </view>
-</view>
+  <!-- 中间滑动区域 -->
+  <scroll-view class="scroll-box" scroll-y="true">
+    <view class="result-box">
+      <text class="result-text">{{resultText}}</text>
+    </view>
+  </scroll-view>
 
+  <!-- 底部复制按钮（始终显示在屏幕最底部） -->
+  <button type="default" class="copy-btn" bindtap="copyText">
+    Copy Text / 复制文本
+  </button>
+</view>

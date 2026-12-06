@@ -4,6 +4,18 @@ Page({
     resultText: 'Please select a PDF file to start. / 请选择一个 PDF 文件开始解析。'
   },
 
+  copyText() {
+    wx.setClipboardData({
+      data: this.data.resultText,
+      success: () => {
+        wx.showToast({
+          title: 'Copied / 已复制',
+          icon: 'success'
+        });
+      }
+    });
+  },
+
   chooseAndUploadPDF() {
     wx.chooseMessageFile({
       count: 1,
