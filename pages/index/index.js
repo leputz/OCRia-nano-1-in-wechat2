@@ -32,7 +32,7 @@ Page({
             wx.showLoading({ title: 'Parsing / 解析中', mask: true });
             
             wx.request({
-              url: 'https://flask-98oy-360603-9-1551870261.sh.run.tcloudbase.com/api/ocr',
+              url: 'https://flask-bckf-365041-9-1559712153.sh.run.tcloudbase.com/api/ocr',
               method: 'POST',
               data: fileRes.data, 
               header: {

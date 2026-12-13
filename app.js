@@ -17,7 +17,7 @@ App({
         console.error('请使用 2.2.3 或以上的基础库以使用云能力');
       } else {
         wx.cloud.init({
-          env: 'prod-d2giqcr0930952bbe', // 【已更新】新的云环境 ID
+          env: 'prod-d1gr1xq58afc262bf', // 【已更新】新的云环境 ID
           traceUser: true,
         });
       }
