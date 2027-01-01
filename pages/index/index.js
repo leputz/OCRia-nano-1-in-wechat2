@@ -29,15 +29,19 @@ Page({
         wx.getFileSystemManager().readFile({
           filePath: tempFilePath,
           success: (fileRes) => {
-            wx.showLoading({ title: 'Parsing / 解析中', mask: true });
-            
-            wx.request({
-              url: 'https://flask-bckf-365041-9-1559712153.sh.run.tcloudbase.com/api/ocr',
-              method: 'POST',
-              data: fileRes.data, 
-              header: {
-                'content-type': 'application/octet-stream' 
+            wx.showLoading({ title: 'Parsing / 解析中', mask: true });        
+            // 替换原来的 wx.request 部分
+            wx.cloud.callContainer({
+              config: {
+                env: 'prod-d1gr1xq58afc262bf' // 必填
               },
+              path: '/api/ocr', // 只写路径，不写域名
+              method: 'POST',
+              header: {
+                'X-WX-SERVICE': 'flask-bckf', // 必填，在云托管控制台查看
+                'content-type': 'application/octet-stream'
+              },
+              data: fileRes.data,
               success: (requestRes) => {
                 wx.hideLoading();
                 if (requestRes.statusCode === 200) {
